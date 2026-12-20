@@ -1,18 +1,19 @@
+import os
 import pymongo
 import mysql.connector
 from mysql.connector import Error
 
-url = "mongodb://admin:admin@localhost:27017"
+url = os.getenv('MONGODB_URI', 'mongodb://localhost:27017')
 mongo_client = pymongo.MongoClient(url)
 mongo_db = mongo_client["mydb"]
 mongo_collection = mongo_db["products"]
 
 try:
     mysql_conn = mysql.connector.connect(
-        host='localhost',
-        database='example_db',
-        user='user',
-        password='password'
+        host=os.getenv('MYSQL_HOST', 'localhost'),
+        database=os.getenv('MYSQL_DATABASE', 'example_db'),
+        user=os.getenv('MYSQL_USER', 'user'),
+        password=os.getenv('MYSQL_PASSWORD', '')
     )
 
     if mysql_conn.is_connected():
