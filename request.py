@@ -1,10 +1,11 @@
+import os
 from pymongo import MongoClient
 from Flask import Flask, jsonify, request
 from bson.objects import ObjectID
 
 #Conexão
 
-client = MongoClient("mongodb://admin:admin@localhost:27017/")
+client = MongoClient(os.getenv('MONGODB_URI', 'mongodb://localhost:27017'))
 
 db = client['mydb']
 
