@@ -1,3 +1,4 @@
+import os
 import requests
 import pymongo
 
@@ -9,7 +10,7 @@ from mysql.connector import Error
 
 
 # Conectar ao mongo
-mongo_client = pymongo.MongoClient('mongodb://admin:admin@localhost:27017/')
+mongo_client = pymongo.MongoClient(os.getenv('MONGODB_URI', 'mongodb://localhost:27017'))
 
 mongo_db = mongo_client['github_db']
 
@@ -17,10 +18,10 @@ mongo_collection = mongo_db["github_collection"]
 
 try:
     mysql_conn = mysql.connector.connect(
-        host='localhost',
-        database='example_db',
-        user='user',
-        password='password'
+        host=os.getenv('MYSQL_HOST', 'localhost'),
+        database=os.getenv('MYSQL_DATABASE', 'example_db'),
+        user=os.getenv('MYSQL_USER', 'user'),
+        password=os.getenv('MYSQL_PASSWORD', '')
     )
 
     if mysql_conn.is_connected():
